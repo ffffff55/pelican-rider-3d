@@ -3,9 +3,11 @@ import { CFG, rand, clamp, lerp } from './config.js';
 
 const FISH_MAT = new THREE.MeshStandardMaterial({
   color: 0xa9c8d8, roughness: 0.28, metalness: 0.55, flatShading: true,
+  emissive: 0x1d3345, emissiveIntensity: 0.9,
 });
 const FISH_MAT2 = new THREE.MeshStandardMaterial({
   color: 0x7fa7bd, roughness: 0.3, metalness: 0.5, flatShading: true,
+  emissive: 0x16283a, emissiveIntensity: 0.9,
 });
 const FIN_MAT = new THREE.MeshStandardMaterial({
   color: 0xd8e7ef, roughness: 0.5, side: THREE.DoubleSide, transparent: true, opacity: 0.9,
@@ -155,7 +157,7 @@ export function createFishManager(scene) {
         const dx = Math.abs(f.position.x - st.x);
         const dz = Math.abs(f.position.z);
         const dy = Math.abs(f.position.y - (st.y + 0.95));
-        const reachZ = 3.2, reachX = 2.1, reachY = 1.85;
+        const reachZ = 3.6, reachX = 2.4, reachY = 1.9;
         if (dx < reachX && dz < reachZ && dy < reachY) {
           events.push({ type: 'catch', fish: f, air: st.airborne });
           recycle(f);
