@@ -192,7 +192,7 @@ function setQuality(q) {
   renderer.shadowMap.needsUpdate = true;
   hud.setQuality(q);
 }
-setQuality(devicePixelRatio > 2 ? 3 : 2);
+setQuality(matchMedia('(pointer:coarse)').matches ? 2 : 3);
 
 function monitor(dt) {
   fpsAcc += dt; fpsFrames++; fpsWindow += dt;

@@ -133,9 +133,9 @@ export class CameraRig {
       fovT = 48;
     } else {
       // 追随
-      const back = 8.4 + st.speed * 0.09;
-      this.pos.set(st.x * 0.34, 3.55 + st.y * 0.55, back);
-      this.look.set(st.x * 0.6, 2.05 + st.y * 0.9, -7.0);
+      const back = 7.2 + st.speed * 0.075;
+      this.pos.set(st.x * 0.86, 3.25 + st.y * 0.55, back);
+      this.look.set(st.x * 0.96, 1.92 + st.y * 0.9, -6.4);
       fovT = 54 + st.speed * 0.4;
       rollT = st.lean * 0.16;
     }
