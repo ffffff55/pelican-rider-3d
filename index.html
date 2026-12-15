@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>鹈鹕骑行 · Pelican Rider 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#080b14" />
+<meta name="description" content="一只戴头盔墨镜、系红围巾的鹈鹕,在海岸公路上骑单车抓鱼。Three.js 实时 3D:围巾布料物理、黄昏到星夜、程序化音乐。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>%F0%9F%90%A6</text></svg>" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="./css/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="grain"></div>
+
+<!-- ============ HUD ============ -->
+<div class="hud" id="hud">
+  <header class="top">
+    <div class="brand">
+      <h1>PELICAN<span>RIDER</span></h1>
+      <p>海岸公路 · 黄昏到月夜</p>
+    </div>
+    <div class="top-right">
+      <div class="pill" id="pill-cam"><i class="dot"></i><span>镜头 1/5 追随</span></div>
+      <div class="pill" id="pill-sky"><i class="dot"></i><span>黄昏</span></div>
+      <div class="pill" id="pill-q"><span>画质 高</span></div>
+      <button class="icon-btn" id="btn-sound" aria-label="声音开关">🔊</button>
+      <button class="icon-btn" id="btn-panel" aria-label="成就面板">🏆</button>
+    </div>
+  </header>
+
+  <div class="toasts" id="toasts"></div>
+
+  <footer class="bottom">
+    <div class="speedo">
+      <div class="speed" id="speed">0<small>km/h</small></div>
+      <div class="bar"><i id="speedbar"></i></div>
+      <div class="meta">
+        <span>🐟 <b id="stat-fish">0</b></span>
+        <span>📏 <b id="stat-dist">0</b>m</span>
+        <span>🏆 <b id="stat-ach">0</b>/14</span>
+        <span class="auto" id="auto-badge">AUTO</span>
+      </div>
+    </div>
+    <div class="keys" id="keys">
+      <span><kbd>W</kbd><kbd>S</kbd> 加减速</span>
+      <span><kbd>A</kbd><kbd>D</kbd> 变道</span>
+      <span><kbd>空格</kbd> 跳跃</span>
+      <span><kbd>T</kbd> 展翅</span>
+      <span><kbd>C</kbd> 镜头</span>
+      <span><kbd>H</kbd> 成就</span>
+    </div>
+  </footer>
+
+  <div class="touch" id="touch">
+    <div class="tgroup">
+      <button class="tbtn" data-key="a">◀</button>
+      <button class="tbtn" data-key="d">▶</button>
+    </div>
+    <div class="tgroup">
+      <button class="tbtn" data-key="t">展翅</button>
+      <button class="tbtn tbig" data-key=" ">跳</button>
+      <button class="tbtn" data-key="w">踩</button>
+    </div>
+    <div class="tgroup">
+      <button class="tbtn" data-key="s">刹</button>
+      <button class="tbtn" data-key="c">镜头</button>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="panel-head">
+      <h2>成就 <b id="panel-count">0/14</b></h2>
+      <button class="x" id="panel-close">×</button>
+    </div>
+    <ul id="ach-list"></ul>
+    <p class="panel-foot">鹈鹕百科:红围巾是它的浮标,也是它的骄傲。</p>
+  </aside>
+
+  <div class="cam-hint" id="cam-hint"></div>
+</div>
+
+<!-- ============ Loader ============ -->
+<div class="loader" id="loader">
+  <div class="loader-card">
+    <div class="bird">🦩</div>
+    <h2>鹈鹕骑行</h2>
+    <p class="sub">A pelican, a bicycle, and a very long coastline.</p>
+    <div class="lbar"><i id="lbar"></i></div>
+    <button id="start" disabled>开始骑行</button>
+    <p class="tips">W/S 加减速 · A/D 变道 · 空格 跳跃 · T 展翅 · C 切换镜头 · H 成就</p>
+    <p class="tips dim">松开按键后,它会自己去找鱼。</p>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
