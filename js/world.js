@@ -276,7 +276,7 @@ export function createWorld(scene, renderer) {
     map: glowTex, color: 0x9dbdff, transparent: true, opacity: 0,
     blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false,
   }));
-  moonGlow.scale.setScalar(460);
+  moonGlow.scale.setScalar(250);
   group.add(moonGlow);
 
   const moon = new THREE.Mesh(
@@ -563,8 +563,8 @@ export function createWorld(scene, renderer) {
     /* --- 日月位置 --- */
     const sunH = lerp(0.14, -0.42, smoothstep(0.0, 0.72, k));
     sunDir.set(-0.62, sunH, -0.40).normalize();
-    const moonH = lerp(-0.05, 0.66, smoothstep(0.15, 1.0, k));
-    moonDir.set(0.52, moonH, -0.58).normalize();
+    const moonH = lerp(-0.06, 0.30, smoothstep(0.15, 1.0, k));
+    moonDir.set(-0.34, moonH, -0.78).normalize();
 
     skyUniforms.uTop.value.copy(cur.top);
     skyUniforms.uMid.value.copy(cur.mid);
@@ -592,8 +592,8 @@ export function createWorld(scene, renderer) {
     sunLight.intensity = Math.pow(Math.max(0, 1 - k * 1.15), 1.5) * 2.6;
     sunLight.color.copy(PAL.dusk.sun).lerp(new THREE.Color('#ff7a3d'), smoothstep(0.1, 0.55, k) * 0.7);
     moonLight.position.copy(moonDir).multiplyScalar(70);
-    moonLight.intensity = moonVis * 2.0;
-    hemi.intensity = lerp(0.85, 0.5, k);
+    moonLight.intensity = moonVis * 2.3;
+    hemi.intensity = lerp(0.85, 0.56, k);
     hemi.color.copy(mix(PAL.dusk.hemi, PAL.night.hemi, k));
     hemi.groundColor.copy(mix(PAL.dusk.ground, PAL.night.ground, k));
     fill.intensity = lerp(0.34, 0.5, k);
